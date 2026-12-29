@@ -4,6 +4,7 @@ import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { ChapterProgress } from './components/ChapterProgress';
 import { CountdownLock } from './components/CountdownLock';
 import { EnvelopeOpener } from './components/EnvelopeOpener';
+import { ReadingLamp } from './components/ReadingLamp';
 import { ChapterOpening } from './components/chapters/ChapterOpening';
 import { ChapterFacade } from './components/chapters/ChapterFacade';
 import { ChapterKeepsakes } from './components/chapters/ChapterKeepsakes';
@@ -33,6 +34,7 @@ export function App() {
   const [view, setView] = useState<ExperienceView>('envelope');
   const [chapterIndex, setChapterIndex] = useState(0);
   const [soundOn, setSoundOn] = useState(true);
+  const [lampOn, setLampOn] = useState(true);
 
   // Support switching letters when hash changes (e.g. `#b` → `#friend`)
   useEffect(() => {
@@ -73,12 +75,14 @@ export function App() {
   const isNight = Boolean(
     letter && unlocked && view === 'chapter' && chapterIndex === letter.chapterLabels.length - 1,
   );
+  // Reading lamp shines across most screens; final lantern chapter bathes itself in warm glow.
+  const lampActive = lampOn && !isNight;
 
   useEffect(() => {
     document.body.classList.toggle('night-mode', isNight);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', isNight ? '#181210' : '#FBF6EE');
+      metaTheme.setAttribute('content', isNight ? '#08090F' : '#0B0E18');
     }
   }, [isNight]);
 
@@ -127,8 +131,13 @@ export function App() {
   };
 
   return (
-    <div className={`app-shell${isNight ? ' is-night' : ''}`}>
+    <div
+      className={`app-shell${isNight ? ' is-night' : ''}${
+        lampActive ? ' is-lamp-on' : ' is-lamp-off'
+      }`}
+    >
       <AmbientBackdrop isNight={isNight} />
+      <ReadingLamp enabled={lampActive} />
       <div className="paper-grain" aria-hidden="true" />
 
       {unlocked && view === 'chapter' && (
@@ -136,7 +145,9 @@ export function App() {
           labels={letter.chapterLabels}
           currentChapter={chapterIndex}
           soundOn={soundOn}
+          lampOn={lampOn}
           onToggleSound={() => setSoundOn((s) => !s)}
+          onToggleLamp={() => setLampOn((l) => !l)}
           onGoToChapter={goToChapter}
           onBack={handleBack}
         />

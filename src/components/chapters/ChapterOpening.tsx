@@ -94,7 +94,7 @@ export function ChapterOpening({ letter, soundOn, onNext }: ChapterOpeningProps)
                 style={{
                   height: 9,
                   borderRadius: 999,
-                  background: 'rgba(110, 82, 67, 0.12)',
+                  background: 'rgba(226, 206, 178, 0.14)',
                   overflow: 'hidden',
                 }}
               >
@@ -130,7 +130,7 @@ export function ChapterOpening({ letter, soundOn, onNext }: ChapterOpeningProps)
                 style={{
                   height: 9,
                   borderRadius: 999,
-                  background: 'rgba(110, 82, 67, 0.12)',
+                  background: 'rgba(226, 206, 178, 0.14)',
                   overflow: 'hidden',
                 }}
               >
@@ -138,7 +138,7 @@ export function ChapterOpening({ letter, soundOn, onNext }: ChapterOpeningProps)
                   style={{
                     height: '100%',
                     borderRadius: 999,
-                    background: 'linear-gradient(90deg, #d17469 0%, #b45349 100%)',
+                    background: 'linear-gradient(90deg, #dc897e 0%, #b45349 100%)',
                   }}
                   initial={false}
                   animate={{ width: `${current.rightValue}%` }}

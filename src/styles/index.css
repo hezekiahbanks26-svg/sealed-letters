@@ -1,46 +1,53 @@
 /* ==========================================================================
-   For B — Warm Heirloom Stationery Design System
-   Light Parchment (Chapters 0–5) → Velvet Midnight (Chapter 6: 2027)
+   Sealed Letters — Nighttime Reflection Design System
+   Low-key midnight sky, crescent moon, shooting stars & warm reading lamp
    ========================================================================== */
 
 :root {
-  --bg-parchment: #fbf6ee;
-  --bg-linen: #f4ebe0;
-  --bg-card: #fffcf7;
-  --bg-card-soft: #f8f0e6;
-  --bg-envelope: #efe2d1;
-  --bg-envelope-flap: #e7d5be;
-  --bg-envelope-inner: #e0cbb0;
+  /* Deep cozy night palette */
+  --bg-parchment: #0a0d16;
+  --bg-linen: #101423;
+  --bg-card: rgba(20, 23, 37, 0.78);
+  --bg-card-soft: rgba(25, 28, 45, 0.68);
+  --bg-envelope: #1e2133;
+  --bg-envelope-flap: #252940;
+  --bg-envelope-inner: #171a29;
 
-  --ink-primary: #2d201b;
-  --ink-secondary: #685247;
-  --ink-muted: #937b6f;
+  /* Warm moonlight ink (readable by default, richer under the lamp) */
+  --ink-primary: #ede3d4;
+  --ink-secondary: #b9ad9e;
+  --ink-muted: #847d78;
 
-  --seal-rose: #b45349;
-  --seal-rose-dark: #8e3b32;
-  --seal-rose-light: #d17469;
+  /* Wax seal & warm candle accents */
+  --seal-rose: #c4685c;
+  --seal-rose-dark: #8e3f35;
+  --seal-rose-light: #dc897e;
 
-  --gold: #c29350;
-  --gold-soft: #e6cca0;
-  --gold-muted: rgba(194, 147, 80, 0.24);
+  --gold: #d8ae6e;
+  --gold-soft: #f0d7a8;
+  --gold-muted: rgba(216, 174, 110, 0.22);
 
-  --border-warm: rgba(110, 82, 67, 0.16);
-  --border-strong: rgba(110, 82, 67, 0.28);
+  --border-warm: rgba(226, 206, 178, 0.14);
+  --border-strong: rgba(226, 206, 178, 0.28);
 
-  --shadow-soft: 0 18px 50px -24px rgba(58, 36, 24, 0.22);
-  --shadow-card: 0 12px 34px -18px rgba(58, 36, 24, 0.18),
-    0 2px 8px -2px rgba(58, 36, 24, 0.06);
-  --shadow-envelope: 0 28px 64px -22px rgba(68, 38, 22, 0.28),
-    0 10px 24px -12px rgba(68, 38, 22, 0.16);
+  --shadow-soft: 0 24px 64px -26px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 240, 214, 0.06);
+  --shadow-card: 0 14px 36px -18px rgba(0, 0, 0, 0.65),
+    0 2px 10px -2px rgba(0, 0, 0, 0.35);
+  --shadow-envelope: 0 32px 72px -22px rgba(0, 0, 0, 0.85),
+    0 10px 28px -12px rgba(216, 174, 110, 0.09);
 
-  /* Midnight mode overrides */
-  --night-bg: #181210;
-  --night-surface: #241b17;
-  --night-ink: #f6ede2;
-  --night-secondary: #cab6a4;
-  --night-muted: #9c8675;
-  --night-border: rgba(230, 204, 160, 0.18);
-  --night-glow: rgba(224, 173, 102, 0.22);
+  /* Midnight Ch.6 subtle amber-velvet shift */
+  --night-bg: #08090f;
+  --night-surface: rgba(24, 21, 31, 0.86);
+  --night-ink: #f5ecdf;
+  --night-secondary: #c9b9a6;
+  --night-muted: #92877d;
+  --night-border: rgba(232, 196, 140, 0.2);
+
+  /* Dynamic Reading Lamp position (updated via JS pointer tracking) */
+  --lamp-x: 50vw;
+  --lamp-y: 42vh;
 
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: 'Lora', Georgia, serif;
@@ -74,7 +81,6 @@ body {
 
 body.night-mode {
   background-color: var(--night-bg);
-  color: var(--night-ink);
 }
 
 button,
@@ -96,7 +102,7 @@ input:focus-visible {
   outline-offset: 3px;
 }
 
-/* App Shell */
+/* App Shell — Deep Night Sky */
 .app-shell {
   position: relative;
   min-height: 100svh;
@@ -105,39 +111,38 @@ input:focus-visible {
   flex-direction: column;
   justify-content: space-between;
   background:
-    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(238, 214, 186, 0.45), transparent 72%),
-    radial-gradient(ellipse 60% 45% at 88% 92%, rgba(212, 162, 146, 0.18), transparent 68%),
-    linear-gradient(180deg, #fcf8f1 0%, #f7efe3 52%, #f4eadc 100%);
+    radial-gradient(ellipse 52% 40% at 84% 12%, rgba(226, 208, 178, 0.11), transparent 68%),
+    radial-gradient(ellipse 70% 55% at 22% 88%, rgba(92, 68, 108, 0.16), transparent 70%),
+    radial-gradient(ellipse 85% 60% at 50% 0%, rgba(27, 34, 58, 0.85), transparent 72%),
+    linear-gradient(180deg, #0b0e18 0%, #0f1322 48%, #090b13 100%);
   color: var(--ink-primary);
-  transition: background 1.2s var(--ease-silk), color 0.9s var(--ease-silk);
+  transition: background 1.4s var(--ease-silk), color 0.9s var(--ease-silk);
   overflow-x: hidden;
 }
 
 .app-shell.is-night {
   background:
-    radial-gradient(ellipse 75% 55% at 50% 18%, rgba(206, 152, 82, 0.16), transparent 68%),
-    radial-gradient(ellipse 65% 45% at 20% 88%, rgba(180, 83, 73, 0.14), transparent 72%),
-    linear-gradient(180deg, #1b1412 0%, #16100e 56%, #110c0b 100%);
+    radial-gradient(ellipse 58% 42% at 50% 24%, rgba(216, 168, 96, 0.14), transparent 68%),
+    radial-gradient(ellipse 65% 45% at 82% 14%, rgba(228, 208, 172, 0.1), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 18% 90%, rgba(164, 78, 70, 0.12), transparent 70%),
+    linear-gradient(180deg, #0c0c14 0%, #100e18 52%, #09080d 100%);
   color: var(--night-ink);
 }
 
-/* Tactile Paper Grain Overlay */
+/* Soft film grain */
 .paper-grain {
   pointer-events: none;
   position: fixed;
   inset: 0;
   z-index: 1;
-  opacity: 0.042;
+  opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
-}
-
-.app-shell.is-night .paper-grain {
-  opacity: 0.055;
   mix-blend-mode: soft-light;
 }
 
-/* Ambient Floating Dust / Lantern Motes */
+/* ==========================================================================
+   Night Sky Layer — Crescent Moon, Twinkling Stars & Shooting Stars
+   ========================================================================== */
 .ambient-layer {
   pointer-events: none;
   position: fixed;
@@ -146,29 +151,240 @@ input:focus-visible {
   overflow: hidden;
 }
 
+/* Glowing Crescent Moon */
+.moon-wrap {
+  position: fixed;
+  top: clamp(26px, 5.5vh, 56px);
+  right: clamp(22px, 6vw, 76px);
+  width: clamp(58px, 9vw, 88px);
+  height: clamp(58px, 9vw, 88px);
+  pointer-events: none;
+  z-index: 0;
+  filter: drop-shadow(0 0 26px rgba(244, 224, 182, 0.34));
+  opacity: 0.92;
+  transition: opacity 1.2s var(--ease-silk), transform 1.2s var(--ease-silk);
+}
+
+.app-shell.is-night .moon-wrap {
+  opacity: 1;
+  filter: drop-shadow(0 0 34px rgba(246, 220, 168, 0.42));
+}
+
+.moon-halo {
+  position: absolute;
+  inset: -44px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(245, 226, 186, 0.16) 0%,
+    rgba(218, 190, 146, 0.05) 45%,
+    transparent 72%
+  );
+  animation: moon-breathe 8s ease-in-out infinite;
+}
+
+@keyframes moon-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.78; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Twinkling Starfield */
+.sky-star {
+  position: absolute;
+  border-radius: 999px;
+  background: #f6eedf;
+  box-shadow: 0 0 6px rgba(245, 232, 206, 0.55);
+  animation: star-twinkle var(--dur, 4.5s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.sky-star.is-warm {
+  background: #f4d6a3;
+  box-shadow: 0 0 8px rgba(244, 214, 163, 0.65);
+}
+
+@keyframes star-twinkle {
+  0%, 100% {
+    opacity: var(--alpha, 0.4);
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+/* Shooting Stars */
+.shooting-star {
+  position: absolute;
+  width: 140px;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 245, 224, 0.96) 0%,
+    rgba(240, 208, 152, 0.5) 28%,
+    transparent 100%
+  );
+  border-radius: 999px;
+  opacity: 0;
+  transform-origin: left center;
+  transform: rotate(28deg) translate3d(0, 0, 0);
+  filter: drop-shadow(0 0 5px rgba(255, 238, 198, 0.75));
+  animation: shooting-streak var(--period, 11s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.shooting-star::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: #fff8ea;
+  transform: translateY(-50%);
+  box-shadow: 0 0 10px 2px rgba(255, 236, 194, 0.85);
+}
+
+@keyframes shooting-streak {
+  0% {
+    opacity: 0;
+    transform: rotate(150deg) translate3d(-40px, 0, 0) scaleX(0.6);
+  }
+  2% {
+    opacity: 1;
+  }
+  10% {
+    opacity: 0.95;
+    transform: rotate(150deg) translate3d(380px, 0, 0) scaleX(1.1);
+  }
+  13% {
+    opacity: 0;
+    transform: rotate(150deg) translate3d(490px, 0, 0) scaleX(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(150deg) translate3d(490px, 0, 0) scaleX(0.5);
+  }
+}
+
+/* Gentle floating warm dust motes (final chapter emphasis) */
 .ambient-mote {
   position: absolute;
   border-radius: 999px;
-  background: rgba(194, 147, 80, 0.32);
-  filter: blur(0.4px);
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 168, 0.85) 0%,
+    rgba(218, 160, 88, 0.22) 60%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px rgba(235, 185, 108, 0.35);
   animation: mote-drift var(--dur, 14s) ease-in-out infinite;
   animation-delay: var(--delay, 0s);
-  opacity: var(--alpha, 0.45);
-}
-
-.app-shell.is-night .ambient-mote {
-  background: radial-gradient(circle, rgba(255, 226, 173, 0.92) 0%, rgba(218, 160, 88, 0.25) 60%, transparent 100%);
-  box-shadow: 0 0 12px rgba(235, 185, 108, 0.42);
+  opacity: var(--alpha, 0.38);
 }
 
 @keyframes mote-drift {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: var(--alpha, 0.4);
+    opacity: var(--alpha, 0.35);
   }
   50% {
-    transform: translate3d(var(--dx, 14px), var(--dy, -28px), 0) scale(1.18);
-    opacity: calc(var(--alpha, 0.4) * 1.35);
+    transform: translate3d(var(--dx, 14px), var(--dy, -26px), 0) scale(1.16);
+    opacity: calc(var(--alpha, 0.35) * 1.4);
+  }
+}
+
+/* ==========================================================================
+   Reading Lamp Cursor Light (low-key ambient illumination)
+   ========================================================================== */
+.lamp-veil {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  /* Softly dims areas away from the lamp — still readable, never pitch black */
+  background: radial-gradient(
+    circle 210px at var(--lamp-x) var(--lamp-y),
+    rgba(255, 220, 158, 0.11) 0%,
+    rgba(255, 204, 128, 0.04) 40%,
+    rgba(6, 8, 14, 0.38) 76%,
+    rgba(5, 7, 13, 0.56) 100%
+  );
+  transition: opacity 0.6s var(--ease-silk);
+}
+
+/* Warm light pool right under the cursor */
+.lamp-warmth {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: radial-gradient(
+    circle 165px at var(--lamp-x) var(--lamp-y),
+    rgba(255, 224, 166, 0.13) 0%,
+    rgba(232, 180, 108, 0.05) 48%,
+    transparent 74%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 0.6s var(--ease-silk);
+}
+
+/* Tiny glowing bedside-lamp orb following the desktop cursor */
+.lamp-cursor-dot {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    #fff7e2 0%,
+    rgba(244, 200, 122, 0.92) 48%,
+    rgba(218, 156, 74, 0) 100%
+  );
+  box-shadow: 0 0 18px 4px rgba(244, 200, 122, 0.52);
+  transform: translate3d(var(--lamp-x), var(--lamp-y), 0);
+  transition: opacity 0.35s ease;
+  opacity: 0;
+}
+
+.lamp-cursor-dot.is-visible {
+  opacity: 1;
+}
+
+/* Disable custom spotlight when user toggles lamp off (Bright Moonlight mode) */
+.app-shell.is-lamp-off .lamp-veil,
+.app-shell.is-lamp-off .lamp-warmth,
+.app-shell.is-lamp-off .lamp-cursor-dot {
+  opacity: 0 !important;
+}
+
+/* On desktop with lamp active, hide default arrow slightly inside stage */
+@media (hover: hover) and (pointer: fine) {
+  .app-shell.is-lamp-on .stage {
+    cursor: none;
+  }
+  .app-shell.is-lamp-on .stage button,
+  .app-shell.is-lamp-on .stage a,
+  .app-shell.is-lamp-on .stage textarea {
+    cursor: pointer;
+  }
+  .app-shell.is-lamp-on .stage textarea {
+    cursor: text;
+  }
+}
+
+/* Hide lamp dot on touch devices */
+@media (hover: none), (pointer: coarse) {
+  .lamp-cursor-dot {
+    display: none !important;
   }
 }
 
@@ -212,10 +428,6 @@ input:focus-visible {
   color: var(--ink-muted);
 }
 
-.is-night .eyebrow {
-  color: var(--night-muted);
-}
-
 .chapter-heading {
   font-family: var(--font-display);
   font-size: clamp(2rem, 5.4vw, 3.1rem);
@@ -226,23 +438,15 @@ input:focus-visible {
   color: var(--ink-primary);
 }
 
-.is-night .chapter-heading {
-  color: var(--night-ink);
-}
-
 .chapter-heading em {
   font-style: italic;
-  color: var(--seal-rose);
-}
-
-.is-night .chapter-heading em {
-  color: #e6ba7d;
+  color: #e6be82;
 }
 
 .letter-prose {
   font-family: var(--font-body);
   font-size: clamp(0.98rem, 2.2vw, 1.08rem);
-  line-height: 1.82;
+  line-height: 1.84;
   color: var(--ink-primary);
   margin: 0;
 }
@@ -251,19 +455,11 @@ input:focus-visible {
   margin-top: 1.05em;
 }
 
-.is-night .letter-prose {
-  color: var(--night-ink);
-}
-
 .margin-hand {
   font-family: var(--font-hand);
   font-size: clamp(1.22rem, 3vw, 1.48rem);
   line-height: 1.25;
-  color: var(--seal-rose);
-}
-
-.is-night .margin-hand {
-  color: #e4ba82;
+  color: #e2b982;
 }
 
 .signature-cursive {
@@ -274,7 +470,7 @@ input:focus-visible {
   letter-spacing: 0.01em;
   color: #f4d6aa;
   margin: 0;
-  text-shadow: 0 4px 24px rgba(226, 178, 108, 0.25);
+  text-shadow: 0 4px 26px rgba(226, 178, 108, 0.3);
 }
 
 .signature-line {
@@ -289,34 +485,31 @@ input:focus-visible {
   );
 }
 
-/* Stationery Paper Card */
+/* Dark Stationery Sheet (translucent midnight linen) */
 .stationery-sheet {
   position: relative;
-  background: var(--bg-card);
+  background: linear-gradient(180deg, rgba(20, 23, 38, 0.82) 0%, rgba(15, 18, 30, 0.86) 100%);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-paper);
   padding: clamp(26px, 5vw, 48px) clamp(22px, 5vw, 46px);
   box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(12px);
 }
 
 .stationery-sheet::before {
   content: '';
   position: absolute;
   inset: 10px;
-  border: 1px solid rgba(194, 147, 80, 0.14);
+  border: 1px solid rgba(216, 174, 110, 0.12);
   border-radius: calc(var(--radius-paper) - 8px);
   pointer-events: none;
 }
 
-.is-night .stationery-sheet {
-  background: linear-gradient(180deg, rgba(42, 32, 27, 0.92), rgba(30, 22, 19, 0.94));
+.app-shell.is-night .stationery-sheet {
+  background: linear-gradient(180deg, rgba(25, 21, 32, 0.84) 0%, rgba(18, 15, 23, 0.88) 100%);
   border-color: var(--night-border);
-  box-shadow: 0 24px 64px -26px rgba(0, 0, 0, 0.65),
-    0 0 80px -30px rgba(220, 168, 96, 0.18);
-}
-
-.is-night .stationery-sheet::before {
-  border-color: rgba(230, 204, 160, 0.12);
+  box-shadow: 0 24px 64px -26px rgba(0, 0, 0, 0.78),
+    0 0 80px -30px rgba(220, 168, 96, 0.2);
 }
 
 /* Postmark Badge */
@@ -333,13 +526,8 @@ input:focus-visible {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-secondary);
-  background: rgba(255, 252, 247, 0.65);
-}
-
-.is-night .postmark {
-  color: var(--night-secondary);
-  border-color: rgba(230, 204, 160, 0.28);
-  background: rgba(36, 27, 23, 0.6);
+  background: rgba(16, 20, 34, 0.65);
+  backdrop-filter: blur(6px);
 }
 
 /* Buttons */
@@ -348,24 +536,24 @@ input:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  border: none;
+  border: 1px solid rgba(232, 202, 154, 0.24);
   border-radius: 999px;
   padding: 13px 26px;
-  background: var(--ink-primary);
-  color: #fcf7ef;
+  background: linear-gradient(135deg, #e5c38b 0%, #c69653 100%);
+  color: #161210;
   font-family: var(--font-ui);
   font-size: 13.5px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  box-shadow: 0 10px 24px -12px rgba(45, 32, 27, 0.55);
-  transition: transform 0.25s var(--ease-silk), background-color 0.25s var(--ease-silk),
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 12px 28px -12px rgba(216, 174, 110, 0.45);
+  transition: transform 0.25s var(--ease-silk), filter 0.25s var(--ease-silk),
     box-shadow 0.25s var(--ease-silk);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  background: #3e2d26;
-  box-shadow: 0 14px 28px -12px rgba(45, 32, 27, 0.62);
+  filter: brightness(1.06);
+  box-shadow: 0 16px 32px -12px rgba(216, 174, 110, 0.56);
 }
 
 .btn-primary:active {
@@ -373,23 +561,15 @@ input:focus-visible {
 }
 
 .btn-primary.rose {
-  background: linear-gradient(135deg, var(--seal-rose) 0%, var(--seal-rose-dark) 100%);
-  box-shadow: 0 12px 28px -12px rgba(142, 59, 50, 0.58);
+  border-color: rgba(232, 168, 156, 0.25);
+  background: linear-gradient(135deg, #cf7064 0%, #9b453b 100%);
+  color: #fff6f1;
+  box-shadow: 0 12px 28px -12px rgba(180, 83, 73, 0.55);
 }
 
-.btn-primary.rose:hover {
-  background: linear-gradient(135deg, #c15e53 0%, #994238 100%);
-}
-
-.is-night .btn-primary.gold {
-  background: linear-gradient(135deg, #ddb173 0%, #b98541 100%);
-  color: #1f1612;
-  font-weight: 600;
-  box-shadow: 0 12px 32px -12px rgba(217, 169, 98, 0.55);
-}
-
-.is-night .btn-primary.gold:hover {
-  background: linear-gradient(135deg, #e7bf84 0%, #c48f4a 100%);
+.btn-primary.gold {
+  background: linear-gradient(135deg, #e8c488 0%, #be8c45 100%);
+  color: #19130f;
 }
 
 .btn-ghost {
@@ -400,31 +580,20 @@ input:focus-visible {
   border: 1px solid var(--border-strong);
   border-radius: 999px;
   padding: 10px 18px;
-  background: rgba(255, 252, 247, 0.55);
+  background: rgba(19, 23, 38, 0.62);
   color: var(--ink-secondary);
   font-family: var(--font-ui);
   font-size: 12.5px;
   font-weight: 500;
   letter-spacing: 0.02em;
+  backdrop-filter: blur(6px);
   transition: all 0.25s var(--ease-silk);
 }
 
 .btn-ghost:hover {
-  background: rgba(255, 252, 247, 0.92);
+  background: rgba(31, 36, 56, 0.85);
   color: var(--ink-primary);
-  border-color: var(--ink-secondary);
-}
-
-.is-night .btn-ghost {
-  background: rgba(36, 27, 23, 0.55);
-  color: var(--night-secondary);
-  border-color: var(--night-border);
-}
-
-.is-night .btn-ghost:hover {
-  background: rgba(54, 40, 33, 0.85);
-  color: var(--night-ink);
-  border-color: rgba(230, 204, 160, 0.42);
+  border-color: rgba(232, 202, 154, 0.45);
 }
 
 /* Preview Ribbon */
@@ -439,28 +608,29 @@ input:focus-visible {
   gap: 10px;
   padding: 6px 14px;
   border-radius: 999px;
+  border: 1px solid rgba(230, 204, 160, 0.22);
   font-family: var(--font-ui);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.04em;
-  background: rgba(45, 32, 27, 0.86);
-  color: #f8efe4;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.35);
+  background: rgba(14, 17, 29, 0.88);
+  color: #efe5d6;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.55);
 }
 
 .preview-ribbon button {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.12);
   border: none;
   border-radius: 999px;
   padding: 3px 10px;
   font-size: 10.5px;
-  color: #ffe8c8;
+  color: #ffe4b8;
   font-weight: 600;
 }
 
 .preview-ribbon button:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 /* Top Chrome / Progress Bar */
@@ -481,26 +651,25 @@ input:focus-visible {
   pointer-events: auto;
 }
 
+.top-chrome-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .chrome-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(255, 252, 247, 0.78);
+  background: rgba(16, 20, 34, 0.72);
   border: 1px solid var(--border-warm);
   backdrop-filter: blur(10px);
   font-family: var(--font-ui);
   font-size: 11.5px;
   color: var(--ink-secondary);
-  box-shadow: 0 4px 16px -8px rgba(45, 32, 27, 0.14);
-  transition: all 0.4s var(--ease-silk);
-}
-
-.is-night .chrome-pill {
-  background: rgba(34, 26, 22, 0.78);
-  border-color: var(--night-border);
-  color: var(--night-secondary);
+  box-shadow: 0 4px 18px -8px rgba(0, 0, 0, 0.45);
 }
 
 .progress-dots {
@@ -515,29 +684,17 @@ input:focus-visible {
   padding: 0;
   border-radius: 999px;
   border: none;
-  background: rgba(147, 123, 111, 0.34);
+  background: rgba(226, 206, 178, 0.24);
   transition: all 0.35s var(--ease-silk);
 }
 
 .progress-dot.is-active {
   width: 22px;
-  background: var(--seal-rose);
-}
-
-.progress-dot.is-done {
   background: var(--gold);
 }
 
-.is-night .progress-dot {
-  background: rgba(230, 204, 160, 0.25);
-}
-
-.is-night .progress-dot.is-active {
-  background: #e6ba7d;
-}
-
-.is-night .progress-dot.is-done {
-  background: rgba(230, 186, 125, 0.65);
+.progress-dot.is-done {
+  background: rgba(216, 174, 110, 0.6);
 }
 
 .icon-btn {
@@ -547,7 +704,7 @@ input:focus-visible {
   width: 34px;
   height: 34px;
   border-radius: 999px;
-  background: rgba(255, 252, 247, 0.78);
+  background: rgba(16, 20, 34, 0.72);
   border: 1px solid var(--border-warm);
   backdrop-filter: blur(10px);
   color: var(--ink-secondary);
@@ -559,19 +716,14 @@ input:focus-visible {
   border-color: var(--border-strong);
 }
 
-.is-night .icon-btn {
-  background: rgba(34, 26, 22, 0.78);
-  border-color: var(--night-border);
-  color: var(--night-secondary);
-}
-
-.is-night .icon-btn:hover {
-  color: var(--night-ink);
-  border-color: rgba(230, 204, 160, 0.45);
+.icon-btn.is-glowing {
+  color: #f4d69c;
+  border-color: rgba(232, 194, 128, 0.42);
+  box-shadow: 0 0 14px -2px rgba(232, 194, 128, 0.32);
 }
 
 /* ==========================================================================
-   Sealed Envelope Visual (Lock Screen + Opener)
+   Sealed Midnight Envelope Visual (Lock Screen + Opener)
    ========================================================================== */
 .envelope-scene {
   position: relative;
@@ -585,7 +737,8 @@ input:focus-visible {
   width: 100%;
   aspect-ratio: 1.52 / 1;
   border-radius: 10px 10px 16px 16px;
-  background: linear-gradient(160deg, #f3e8d9 0%, #e9d9c4 52%, #e2cdb3 100%);
+  background: linear-gradient(160deg, #25293e 0%, #1d2133 54%, #171a29 100%);
+  border: 1px solid rgba(226, 206, 178, 0.16);
   box-shadow: var(--shadow-envelope);
   overflow: visible;
   transform-style: preserve-3d;
@@ -598,9 +751,9 @@ input:focus-visible {
   bottom: 10%;
   height: 78%;
   border-radius: 8px;
-  background: linear-gradient(180deg, #fffdf9 0%, #faf3e8 100%);
-  border: 1px solid rgba(110, 82, 67, 0.14);
-  box-shadow: 0 8px 24px -10px rgba(58, 36, 24, 0.2);
+  background: linear-gradient(180deg, #222335 0%, #1b1c2b 100%);
+  border: 1px solid rgba(226, 206, 178, 0.22);
+  box-shadow: 0 8px 26px -10px rgba(0, 0, 0, 0.55);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -610,7 +763,6 @@ input:focus-visible {
   z-index: 2;
 }
 
-/* Side & bottom folded flaps */
 .envelope-front {
   position: absolute;
   inset: 0;
@@ -627,14 +779,13 @@ input:focus-visible {
   inset: 0;
 }
 
-/* Left & right triangle shading */
 .envelope-front::before {
-  background: linear-gradient(180deg, rgba(255, 250, 242, 0.36) 0%, rgba(196, 168, 134, 0.2) 100%);
+  background: linear-gradient(180deg, rgba(255, 240, 214, 0.06) 0%, rgba(10, 12, 22, 0.22) 100%);
   clip-path: polygon(0 0, 50% 54%, 0 100%);
 }
 
 .envelope-front::after {
-  background: linear-gradient(180deg, rgba(255, 250, 242, 0.22) 0%, rgba(182, 152, 118, 0.24) 100%);
+  background: linear-gradient(180deg, rgba(255, 240, 214, 0.04) 0%, rgba(8, 10, 18, 0.28) 100%);
   clip-path: polygon(100% 0, 50% 54%, 100% 100%);
 }
 
@@ -643,9 +794,9 @@ input:focus-visible {
   inset: 0;
   z-index: 4;
   border-radius: 0 0 16px 16px;
-  background: linear-gradient(180deg, #eedfc9 0%, #e4d1b7 100%);
+  background: linear-gradient(180deg, #22263b 0%, #1b1f31 100%);
   clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-  filter: drop-shadow(0 -1px 0 rgba(110, 82, 67, 0.16));
+  filter: drop-shadow(0 -1px 0 rgba(226, 206, 178, 0.14));
   pointer-events: none;
 }
 
@@ -664,9 +815,9 @@ input:focus-visible {
 .envelope-top-flap-face {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #e5d1b8 0%, #f0e2cf 100%);
+  background: linear-gradient(180deg, #2b3048 0%, #212539 100%);
   clip-path: polygon(0 0, 100% 0, 50% 96%);
-  filter: drop-shadow(0 8px 12px rgba(72, 42, 24, 0.16));
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35));
   border-radius: 10px 10px 0 0;
 }
 
@@ -682,12 +833,13 @@ input:focus-visible {
   border-radius: 999px;
   border: none;
   background:
-    radial-gradient(circle at 32% 28%, #d87a6e 0%, #b45349 48%, #7d2e26 100%);
-  color: #fcefe8;
+    radial-gradient(circle at 32% 28%, #dc8477 0%, #b45349 48%, #742921 100%);
+  color: #fff2ea;
   box-shadow:
-    0 12px 24px -8px rgba(96, 30, 24, 0.55),
-    inset 0 2px 4px rgba(255, 224, 214, 0.35),
-    inset 0 -3px 6px rgba(68, 18, 14, 0.42);
+    0 12px 26px -6px rgba(0, 0, 0, 0.65),
+    0 0 24px -4px rgba(212, 114, 96, 0.35),
+    inset 0 2px 4px rgba(255, 224, 214, 0.32),
+    inset 0 -3px 6px rgba(68, 18, 14, 0.48);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -710,9 +862,10 @@ input:focus-visible {
 .wax-seal-btn:hover {
   transform: translate(-50%, -50%) scale(1.08);
   box-shadow:
-    0 16px 32px -8px rgba(96, 30, 24, 0.62),
+    0 16px 32px -6px rgba(0, 0, 0, 0.72),
+    0 0 32px -2px rgba(224, 130, 112, 0.5),
     inset 0 2px 6px rgba(255, 224, 214, 0.45),
-    inset 0 -3px 6px rgba(68, 18, 14, 0.42);
+    inset 0 -3px 6px rgba(68, 18, 14, 0.48);
 }
 
 .wax-seal-btn.is-static {
@@ -724,7 +877,7 @@ input:focus-visible {
   position: absolute;
   inset: -6px;
   border-radius: 999px;
-  border: 1.5px solid rgba(180, 83, 73, 0.42);
+  border: 1.5px solid rgba(224, 130, 112, 0.48);
   animation: seal-pulse 2.6s ease-out infinite;
   pointer-events: none;
 }
@@ -732,7 +885,7 @@ input:focus-visible {
 @keyframes seal-pulse {
   0% {
     transform: scale(0.95);
-    opacity: 0.7;
+    opacity: 0.75;
   }
   100% {
     transform: scale(1.38);
@@ -751,12 +904,13 @@ input:focus-visible {
 }
 
 .countdown-cell {
-  background: rgba(255, 252, 247, 0.85);
+  background: rgba(18, 22, 36, 0.76);
   border: 1px solid var(--border-warm);
   border-radius: 14px;
   padding: clamp(12px, 3vw, 16px) 6px;
   text-align: center;
-  box-shadow: 0 8px 20px -14px rgba(58, 36, 24, 0.18);
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
 }
 
 .countdown-value {
@@ -765,7 +919,7 @@ input:focus-visible {
   font-weight: 600;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: var(--ink-primary);
+  color: #f3e6d3;
 }
 
 .countdown-label {
@@ -785,10 +939,6 @@ input:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-}
-
-.chapter-nav.center-only {
-  justify-content: center;
 }
 
 /* Keepsake Stamp Card Grid */
@@ -812,8 +962,8 @@ input:focus-visible {
   padding: 18px 18px 16px;
   border-radius: 16px;
   border: 1px solid var(--border-warm);
-  background: var(--bg-card-soft);
-  box-shadow: 0 8px 22px -16px rgba(58, 36, 24, 0.24);
+  background: rgba(24, 28, 45, 0.56);
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.6);
   transition: transform 0.3s var(--ease-silk), background-color 0.3s var(--ease-silk),
     border-color 0.3s var(--ease-silk), box-shadow 0.3s var(--ease-silk);
   display: flex;
@@ -824,13 +974,13 @@ input:focus-visible {
 
 .keepsake-card:hover {
   transform: translateY(-2px);
-  border-color: var(--gold);
+  border-color: rgba(216, 174, 110, 0.45);
   box-shadow: var(--shadow-card);
 }
 
 .keepsake-card.is-opened {
-  background: var(--bg-card);
-  border-color: rgba(194, 147, 80, 0.45);
+  background: rgba(31, 35, 55, 0.78);
+  border-color: rgba(216, 174, 110, 0.38);
 }
 
 .keepsake-stamp-tag {
@@ -838,20 +988,20 @@ input:focus-visible {
   align-items: center;
   justify-content: center;
   padding: 3px 8px;
-  border: 1px dashed rgba(180, 83, 73, 0.45);
+  border: 1px dashed rgba(216, 134, 120, 0.45);
   border-radius: 4px;
   font-family: var(--font-ui);
   font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 0.14em;
-  color: var(--seal-rose);
+  color: #e49488;
 }
 
-/* Vintage Perforated Voucher */
+/* Dark Gold Perforated Raincheck Voucher */
 .voucher {
   position: relative;
-  background: linear-gradient(155deg, #fffcf6 0%, #f8efe1 100%);
-  border: 1.5px solid rgba(194, 147, 80, 0.55);
+  background: linear-gradient(155deg, rgba(28, 30, 47, 0.9) 0%, rgba(20, 22, 36, 0.94) 100%);
+  border: 1.5px solid rgba(216, 174, 110, 0.42);
   border-radius: 18px;
   overflow: hidden;
   box-shadow: var(--shadow-card);
@@ -865,7 +1015,7 @@ input:focus-visible {
   position: relative;
   height: 2px;
   margin: 0 18px;
-  border-top: 2px dashed rgba(194, 147, 80, 0.5);
+  border-top: 2px dashed rgba(216, 174, 110, 0.36);
 }
 
 .voucher-notch {
@@ -874,8 +1024,8 @@ input:focus-visible {
   width: 24px;
   height: 24px;
   border-radius: 999px;
-  background: var(--bg-card);
-  border: 1.5px solid rgba(194, 147, 80, 0.45);
+  background: #131727;
+  border: 1.5px solid rgba(216, 174, 110, 0.35);
   transform: translateY(-50%);
 }
 
@@ -894,7 +1044,7 @@ input:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background: rgba(230, 204, 160, 0.16);
+  background: rgba(216, 174, 110, 0.08);
 }
 
 /* Midnight Glow Orb / Lantern */
@@ -903,7 +1053,11 @@ input:focus-visible {
   padding: 26px 20px;
   border-radius: 18px;
   border: 1px solid var(--night-border);
-  background: radial-gradient(circle at 50% 42%, rgba(224, 173, 102, 0.16), rgba(24, 18, 16, 0.55) 70%);
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(224, 173, 102, 0.16),
+    rgba(16, 14, 22, 0.55) 70%
+  );
   text-align: center;
 }
 
@@ -913,7 +1067,7 @@ input:focus-visible {
   padding: 14px 16px;
   border-radius: 14px;
   border: 1px solid var(--night-border);
-  background: rgba(18, 13, 11, 0.6);
+  background: rgba(11, 13, 22, 0.72);
   color: var(--night-ink);
   font-family: var(--font-body);
   font-size: 0.96rem;
@@ -922,7 +1076,7 @@ input:focus-visible {
 }
 
 .reply-textarea::placeholder {
-  color: rgba(202, 182, 164, 0.55);
+  color: rgba(202, 182, 164, 0.5);
 }
 
 /* Floating Heart / Sparkle Particles for Final Reveal */
@@ -933,21 +1087,16 @@ input:focus-visible {
   z-index: 10;
 }
 
-/* Subtle Voice Note Audio Bar (optional if sender adds audio file) */
+/* Subtle Voice Note Audio Bar */
 .audio-keepsake {
   margin-top: 18px;
   padding: 12px 16px;
   border-radius: 14px;
-  border: 1px dashed var(--border-strong);
-  background: rgba(255, 252, 247, 0.65);
+  border: 1px dashed var(--night-border);
+  background: rgba(18, 20, 32, 0.68);
   display: flex;
   flex-direction: column;
   gap: 8px;
-}
-
-.is-night .audio-keepsake {
-  border-color: var(--night-border);
-  background: rgba(30, 22, 19, 0.68);
 }
 
 .audio-keepsake audio {
@@ -958,8 +1107,16 @@ input:focus-visible {
 /* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .ambient-mote,
+  .sky-star,
+  .shooting-star,
+  .moon-halo,
   .wax-seal-pulse {
     animation: none !important;
+  }
+  .lamp-veil,
+  .lamp-warmth,
+  .lamp-cursor-dot {
+    display: none !important;
   }
 }
 
@@ -967,6 +1124,10 @@ input:focus-visible {
 @media print {
   .top-chrome,
   .ambient-layer,
+  .moon-wrap,
+  .lamp-veil,
+  .lamp-warmth,
+  .lamp-cursor-dot,
   .paper-grain,
   .preview-ribbon,
   .chapter-nav,
@@ -981,6 +1142,8 @@ input:focus-visible {
   }
 
   .stationery-sheet {
+    background: #ffffff !important;
+    color: #1f1714 !important;
     box-shadow: none !important;
     border: 1px solid #d5c7b8 !important;
   }

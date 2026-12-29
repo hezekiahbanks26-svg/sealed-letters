@@ -1,10 +1,12 @@
-import { ChevronLeft, Volume2, VolumeX } from 'lucide-react';
+import { ChevronLeft, Lamp, Volume2, VolumeX } from 'lucide-react';
 
 interface ChapterProgressProps {
   labels: readonly string[];
   currentChapter: number;
   soundOn: boolean;
+  lampOn: boolean;
   onToggleSound: () => void;
+  onToggleLamp: () => void;
   onGoToChapter: (index: number) => void;
   onBack: () => void;
 }
@@ -13,7 +15,9 @@ export function ChapterProgress({
   labels,
   currentChapter,
   soundOn,
+  lampOn,
   onToggleSound,
+  onToggleLamp,
   onGoToChapter,
   onBack,
 }: ChapterProgressProps) {
@@ -60,15 +64,27 @@ export function ChapterProgress({
         </span>
       </div>
 
-      <button
-        type="button"
-        className="icon-btn"
-        onClick={onToggleSound}
-        aria-label={soundOn ? 'Mute soft chimes' : 'Enable soft chimes'}
-        title={soundOn ? 'Mute chimes' : 'Enable chimes'}
-      >
-        {soundOn ? <Volume2 size={15} /> : <VolumeX size={15} />}
-      </button>
+      <div className="top-chrome-actions">
+        <button
+          type="button"
+          className={`icon-btn${lampOn ? ' is-glowing' : ''}`}
+          onClick={onToggleLamp}
+          aria-label={lampOn ? 'Turn off reading lamp' : 'Turn on reading lamp'}
+          title={lampOn ? 'Switch to moonlight' : 'Switch to reading lamp'}
+        >
+          <Lamp size={15} />
+        </button>
+
+        <button
+          type="button"
+          className="icon-btn"
+          onClick={onToggleSound}
+          aria-label={soundOn ? 'Mute soft chimes' : 'Enable soft chimes'}
+          title={soundOn ? 'Mute chimes' : 'Enable chimes'}
+        >
+          {soundOn ? <Volume2 size={15} /> : <VolumeX size={15} />}
+        </button>
+      </div>
     </header>
   );
 }

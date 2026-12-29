@@ -49,11 +49,11 @@ export function ChapterFacade({ letter, soundOn, onPrev, onNext }: ChapterFacade
           padding: '26px 24px',
           borderRadius: 18,
           border: revealed
-            ? '1px solid rgba(180, 83, 73, 0.38)'
+            ? '1px solid rgba(216, 174, 110, 0.42)'
             : '1px dashed var(--border-strong)',
           background: revealed
-            ? 'linear-gradient(155deg, #fffdf9 0%, #f9efe4 100%)'
-            : 'linear-gradient(155deg, #f3e8da 0%, #ecdecb 100%)',
+            ? 'linear-gradient(155deg, rgba(35, 38, 58, 0.88) 0%, rgba(25, 27, 42, 0.92) 100%)'
+            : 'linear-gradient(155deg, rgba(24, 27, 43, 0.72) 0%, rgba(18, 21, 35, 0.78) 100%)',
           boxShadow: revealed ? 'var(--shadow-card)' : 'none',
           textAlign: 'left',
           transition: 'all 0.45s cubic-bezier(0.22, 1, 0.36, 1)',
