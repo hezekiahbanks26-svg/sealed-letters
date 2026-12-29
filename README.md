@@ -22,6 +22,7 @@ Visitors without the preview key only see the sealed envelope and live countdown
 | Recipient | Link Slug | Unlock Time | Preview Key |
 | --- | --- | --- | --- |
 | Bisola (`B`) | `#b` (default) | Dec 31, 2026 · 11:45 PM WAT | `dear-b` |
+| Dr Manga (`M`) | `#dr-manga` | Dec 31, 2026 · 11:45 PM WAT | `for-manga` |
 
 ## Local Development
 

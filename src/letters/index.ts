@@ -1,4 +1,5 @@
 import { bisolaLetter } from './bisola';
+import { drMangaLetter } from './dr-manga';
 import { LetterData } from './types';
 
 /**
@@ -8,6 +9,8 @@ import { LetterData } from './types';
 export const LETTERS: Record<string, LetterData> = {
   b: bisolaLetter,
   bisola: bisolaLetter,
+  manga: drMangaLetter,
+  'dr-manga': drMangaLetter,
 };
 
 /**
