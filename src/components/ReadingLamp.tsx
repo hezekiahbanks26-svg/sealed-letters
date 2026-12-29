@@ -4,10 +4,11 @@ interface ReadingLampProps {
   enabled: boolean;
 }
 
+const FRAME_MS = 1000 / 30; // 30 fps pacing
+
 /**
- * Zero-re-render warm bedside lamp / cursor light.
- * Updates CSS variables `--lamp-x` and `--lamp-y` directly on `:root`
- * so dragging a finger or moving the mouse stays buttery smooth.
+ * Zero-re-render warm bedside lamp / cursor light paced at 30fps.
+ * Updates CSS variables `--lamp-x` and `--lamp-y` directly on `:root`.
  */
 export function ReadingLamp({ enabled }: ReadingLampProps) {
   const dotRef = useRef<HTMLDivElement | null>(null);
@@ -17,6 +18,7 @@ export function ReadingLamp({ enabled }: ReadingLampProps) {
 
     const root = document.documentElement;
     let rafId = 0;
+    let lastTick = 0;
     let targetX = window.innerWidth * 0.5;
     let targetY = window.innerHeight * 0.42;
     let currentX = targetX;
@@ -45,12 +47,14 @@ export function ReadingLamp({ enabled }: ReadingLampProps) {
       }
     };
 
-    const tick = () => {
-      // Gentle eased trailing glow so the lamp feels soft and physical
-      currentX += (targetX - currentX) * 0.18;
-      currentY += (targetY - currentY) * 0.18;
-      root.style.setProperty('--lamp-x', `${currentX.toFixed(1)}px`);
-      root.style.setProperty('--lamp-y', `${currentY.toFixed(1)}px`);
+    const tick = (now: number) => {
+      if (now - lastTick >= FRAME_MS) {
+        lastTick = now;
+        currentX += (targetX - currentX) * 0.28;
+        currentY += (targetY - currentY) * 0.28;
+        root.style.setProperty('--lamp-x', `${currentX.toFixed(1)}px`);
+        root.style.setProperty('--lamp-y', `${currentY.toFixed(1)}px`);
+      }
       rafId = window.requestAnimationFrame(tick);
     };
 

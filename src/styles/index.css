@@ -180,7 +180,7 @@ input:focus-visible {
     rgba(218, 190, 146, 0.05) 45%,
     transparent 72%
   );
-  animation: moon-breathe 8s ease-in-out infinite;
+  animation: moon-breathe 8s steps(240, end) infinite;
 }
 
 @keyframes moon-breathe {
@@ -194,7 +194,7 @@ input:focus-visible {
   border-radius: 999px;
   background: #f6eedf;
   box-shadow: 0 0 6px rgba(245, 232, 206, 0.55);
-  animation: star-twinkle var(--dur, 4.5s) ease-in-out infinite;
+  animation: star-twinkle var(--dur, 4.5s) steps(135, end) infinite;
   animation-delay: var(--delay, 0s);
 }
 
@@ -214,30 +214,30 @@ input:focus-visible {
   }
 }
 
-/* Shooting Stars */
+/* Shooting Stars — bright head on the leading (+X) edge, fading tail behind */
 .shooting-star {
   position: absolute;
   width: 140px;
   height: 1.5px;
   background: linear-gradient(
     90deg,
-    rgba(255, 245, 224, 0.96) 0%,
-    rgba(240, 208, 152, 0.5) 28%,
-    transparent 100%
+    transparent 0%,
+    rgba(240, 208, 152, 0.5) 72%,
+    rgba(255, 245, 224, 0.98) 100%
   );
   border-radius: 999px;
   opacity: 0;
-  transform-origin: left center;
-  transform: rotate(28deg) translate3d(0, 0, 0);
+  transform-origin: right center;
+  transform: rotate(150deg) translate3d(0, 0, 0);
   filter: drop-shadow(0 0 5px rgba(255, 238, 198, 0.75));
-  animation: shooting-streak var(--period, 11s) linear infinite;
+  animation: shooting-streak var(--period, 11s) steps(330, end) infinite;
   animation-delay: var(--delay, 0s);
 }
 
 .shooting-star::before {
   content: '';
   position: absolute;
-  left: -1px;
+  right: -1px;
   top: 50%;
   width: 4px;
   height: 4px;
@@ -280,7 +280,7 @@ input:focus-visible {
     transparent 100%
   );
   box-shadow: 0 0 12px rgba(235, 185, 108, 0.35);
-  animation: mote-drift var(--dur, 14s) ease-in-out infinite;
+  animation: mote-drift var(--dur, 14s) steps(420, end) infinite;
   animation-delay: var(--delay, 0s);
   opacity: var(--alpha, 0.38);
 }
@@ -546,8 +546,8 @@ input:focus-visible {
   font-weight: 600;
   letter-spacing: 0.02em;
   box-shadow: 0 12px 28px -12px rgba(216, 174, 110, 0.45);
-  transition: transform 0.25s var(--ease-silk), filter 0.25s var(--ease-silk),
-    box-shadow 0.25s var(--ease-silk);
+  transition: transform 0.27s steps(8, end), filter 0.27s steps(8, end),
+    box-shadow 0.27s steps(8, end);
 }
 
 .btn-primary:hover {
@@ -587,7 +587,7 @@ input:focus-visible {
   font-weight: 500;
   letter-spacing: 0.02em;
   backdrop-filter: blur(6px);
-  transition: all 0.25s var(--ease-silk);
+  transition: all 0.27s steps(8, end);
 }
 
 .btn-ghost:hover {
@@ -848,7 +848,7 @@ input:focus-visible {
   font-weight: 600;
   font-style: italic;
   letter-spacing: -0.02em;
-  transition: transform 0.32s var(--ease-silk), box-shadow 0.32s var(--ease-silk);
+  transition: transform 0.3s steps(9, end), box-shadow 0.3s steps(9, end);
 }
 
 .wax-seal-btn::before {
@@ -878,7 +878,7 @@ input:focus-visible {
   inset: -6px;
   border-radius: 999px;
   border: 1.5px solid rgba(224, 130, 112, 0.48);
-  animation: seal-pulse 2.6s ease-out infinite;
+  animation: seal-pulse 2.6s steps(78, end) infinite;
   pointer-events: none;
 }
 
@@ -964,8 +964,8 @@ input:focus-visible {
   border: 1px solid var(--border-warm);
   background: rgba(24, 28, 45, 0.56);
   box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.6);
-  transition: transform 0.3s var(--ease-silk), background-color 0.3s var(--ease-silk),
-    border-color 0.3s var(--ease-silk), box-shadow 0.3s var(--ease-silk);
+  transition: transform 0.3s steps(9, end), background-color 0.3s steps(9, end),
+    border-color 0.3s steps(9, end), box-shadow 0.3s steps(9, end);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
