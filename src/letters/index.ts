@@ -1,0 +1,32 @@
+import { bisolaLetter } from './bisola';
+import { LetterData } from './types';
+
+/**
+ * Registry of all sealed end-of-year letters.
+ * Add each new letter file here so it becomes accessible via `#<slug>` or `?to=<slug>`.
+ */
+export const LETTERS: Record<string, LetterData> = {
+  b: bisolaLetter,
+  bisola: bisolaLetter,
+};
+
+/**
+ * Which letter loads if someone visits the bare root URL with no `#slug` or `?to=slug`.
+ */
+export const DEFAULT_LETTER_SLUG = 'b';
+
+export function resolveLetterFromUrl(): { letter: LetterData | null; requestedSlug: string } {
+  if (typeof window === 'undefined') {
+    return { letter: LETTERS[DEFAULT_LETTER_SLUG], requestedSlug: DEFAULT_LETTER_SLUG };
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const querySlug = params.get('to')?.trim().toLowerCase();
+  const hashSlug = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
+  const slug = querySlug || hashSlug || DEFAULT_LETTER_SLUG;
+
+  return {
+    letter: LETTERS[slug] ?? null,
+    requestedSlug: slug,
+  };
+}
