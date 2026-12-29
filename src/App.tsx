@@ -4,6 +4,7 @@ import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { ChapterProgress } from './components/ChapterProgress';
 import { CountdownLock } from './components/CountdownLock';
 import { EnvelopeOpener } from './components/EnvelopeOpener';
+import { LampTutorial } from './components/LampTutorial';
 import { ReadingLamp } from './components/ReadingLamp';
 import { ChapterOpening } from './components/chapters/ChapterOpening';
 import { ChapterFacade } from './components/chapters/ChapterFacade';
@@ -16,6 +17,17 @@ import { playPageTurn } from './utils/sound';
 import { getCountdown } from './utils/time';
 
 type ExperienceView = 'envelope' | 'chapter';
+
+const LAMP_TIP_KEY = 'sealed-letters-lamp-tip-seen';
+
+function hasSeenLampTip(): boolean {
+  if (typeof window === 'undefined') return true;
+  try {
+    return window.localStorage.getItem(LAMP_TIP_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
 
 function isPreviewRequested(previewKey: string): boolean {
   if (typeof window === 'undefined') return false;
@@ -35,6 +47,28 @@ export function App() {
   const [chapterIndex, setChapterIndex] = useState(0);
   const [soundOn, setSoundOn] = useState(true);
   const [lampOn, setLampOn] = useState(true);
+  const [lampTipDismissed, setLampTipDismissed] = useState(() => hasSeenLampTip());
+
+  const dismissLampTip = () => {
+    setLampTipDismissed(true);
+    try {
+      window.localStorage.setItem(LAMP_TIP_KEY, '1');
+    } catch {
+      // Ignore storage errors gracefully
+    }
+  };
+
+  const handleToggleLamp = () => {
+    setLampOn((l) => !l);
+    if (!lampTipDismissed) {
+      dismissLampTip();
+    }
+  };
+
+  const handleTryMoonlight = () => {
+    setLampOn(false);
+    dismissLampTip();
+  };
 
   // Support switching letters when hash changes (e.g. `#b` → `#friend`)
   useEffect(() => {
@@ -77,6 +111,9 @@ export function App() {
   );
   // Reading lamp shines across most screens; final lantern chapter bathes itself in warm glow.
   const lampActive = lampOn && !isNight;
+
+  const showLampTip =
+    unlocked && view === 'chapter' && lampActive && !lampTipDismissed;
 
   useEffect(() => {
     document.body.classList.toggle('night-mode', isNight);
@@ -141,16 +178,24 @@ export function App() {
       <div className="paper-grain" aria-hidden="true" />
 
       {unlocked && view === 'chapter' && (
-        <ChapterProgress
-          labels={letter.chapterLabels}
-          currentChapter={chapterIndex}
-          soundOn={soundOn}
-          lampOn={lampOn}
-          onToggleSound={() => setSoundOn((s) => !s)}
-          onToggleLamp={() => setLampOn((l) => !l)}
-          onGoToChapter={goToChapter}
-          onBack={handleBack}
-        />
+        <>
+          <ChapterProgress
+            labels={letter.chapterLabels}
+            currentChapter={chapterIndex}
+            soundOn={soundOn}
+            lampOn={lampOn}
+            highlightLamp={showLampTip}
+            onToggleSound={() => setSoundOn((s) => !s)}
+            onToggleLamp={handleToggleLamp}
+            onGoToChapter={goToChapter}
+            onBack={handleBack}
+          />
+          <LampTutorial
+            visible={showLampTip}
+            onDismiss={dismissLampTip}
+            onTryMoonlight={handleTryMoonlight}
+          />
+        </>
       )}
 
       <main className={`stage${unlocked && view === 'chapter' ? ' stage-top-spacer' : ''}`}>

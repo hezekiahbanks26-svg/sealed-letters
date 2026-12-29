@@ -5,6 +5,7 @@ interface ChapterProgressProps {
   currentChapter: number;
   soundOn: boolean;
   lampOn: boolean;
+  highlightLamp?: boolean;
   onToggleSound: () => void;
   onToggleLamp: () => void;
   onGoToChapter: (index: number) => void;
@@ -16,6 +17,7 @@ export function ChapterProgress({
   currentChapter,
   soundOn,
   lampOn,
+  highlightLamp = false,
   onToggleSound,
   onToggleLamp,
   onGoToChapter,
@@ -67,7 +69,9 @@ export function ChapterProgress({
       <div className="top-chrome-actions">
         <button
           type="button"
-          className={`icon-btn${lampOn ? ' is-glowing' : ''}`}
+          className={`icon-btn${lampOn ? ' is-glowing' : ''}${
+            highlightLamp ? ' is-tutorial-focus' : ''
+          }`}
           onClick={onToggleLamp}
           aria-label={lampOn ? 'Turn off reading lamp' : 'Turn on reading lamp'}
           title={lampOn ? 'Switch to moonlight' : 'Switch to reading lamp'}
