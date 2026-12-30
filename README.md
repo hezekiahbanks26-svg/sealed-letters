@@ -27,6 +27,7 @@ Visitors without the preview key only see the sealed envelope and live countdown
 | Tobi (`T`) | `#tobi` | Dec 31, 2026 · 11:45 PM WAT | `for-tobi` |
 | Pastor T (`T`) | `#pastor-t` | Dec 31, 2026 · 11:45 PM WAT | `for-pastor-t` |
 | Daddy / Pastor Ken (`K`) | `#daddy` | Dec 31, 2026 · 11:45 PM WAT | `for-daddy` |
+| Mummy (`M`) | `#mummy` | Dec 31, 2026 · 11:45 PM WAT | `for-mummy` |
 
 ## Local Development
 

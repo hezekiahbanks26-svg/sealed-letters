@@ -2,6 +2,7 @@ import { abdulLetter } from './abdul';
 import { bisolaLetter } from './bisola';
 import { daddyLetter } from './daddy';
 import { drMangaLetter } from './dr-manga';
+import { mummyLetter } from './mummy';
 import { pastorTLetter } from './pastor-t';
 import { tobiLetter } from './tobi';
 import { LetterData } from './types';
@@ -23,6 +24,9 @@ export const LETTERS: Record<string, LetterData> = {
   daddy: daddyLetter,
   dad: daddyLetter,
   'pastor-ken': daddyLetter,
+  mummy: mummyLetter,
+  mum: mummyLetter,
+  mom: mummyLetter,
 };
 
 /**
