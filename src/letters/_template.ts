@@ -15,7 +15,7 @@ export const templateLetter: LetterData = {
   recipientFull: 'Friend',
   senderName: 'Hezekiah',
   replyEmail: 'hezekiahbanks@gmail.com',
-  locationStamp: 'LAGOS',
+  locationStamp: 'KADUNA',
   yearClosing: '2026',
   yearNext: '2027',
   unlockAtIso: '2026-12-31T23:45:00+01:00',

@@ -6,7 +6,7 @@ export const abdulLetter: LetterData = {
   recipientFull: 'Abdul',
   senderName: 'Hezekiah',
   replyEmail: 'hezekiahbanks@gmail.com',
-  locationStamp: 'LAGOS',
+  locationStamp: 'KADUNA',
   yearClosing: '2026',
   yearNext: '2027',
   /** Dec 31, 2026 at 11:45 PM WAT (UTC+1 / Africa/Lagos) */

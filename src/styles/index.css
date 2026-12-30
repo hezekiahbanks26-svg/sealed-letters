@@ -485,6 +485,14 @@ input:focus-visible {
   );
 }
 
+.home-signature-cursive {
+  font-family: var(--font-signature);
+  font-size: 1.55rem;
+  line-height: 1;
+  color: #f0d2a2;
+  text-shadow: 0 2px 14px rgba(226, 178, 108, 0.24);
+}
+
 /* Dark Stationery Sheet (translucent midnight linen) */
 .stationery-sheet {
   position: relative;

@@ -266,15 +266,47 @@ export function App() {
             position: 'relative',
             zIndex: 2,
             textAlign: 'center',
-            padding: '0 16px 24px',
-            fontSize: 11,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            color: 'var(--ink-muted)',
-            opacity: 0.78,
+            padding: '0 16px 26px',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 4,
           }}
         >
-          Made quietly for {letter.recipientFull} · {letter.yearClosing}
+          <span
+            style={{
+              fontSize: 10.5,
+              letterSpacing: '0.14em',
+              textTransform: 'uppercase',
+              color: 'var(--ink-muted)',
+              opacity: 0.78,
+            }}
+          >
+            Made quietly for {letter.recipientFull} · {letter.yearClosing}
+          </span>
+          {letter.senderName && (
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'baseline',
+                gap: 6,
+                color: 'var(--ink-secondary)',
+                opacity: 0.88,
+              }}
+            >
+              <span
+                style={{
+                  fontSize: 10,
+                  letterSpacing: '0.16em',
+                  textTransform: 'uppercase',
+                  color: 'var(--ink-muted)',
+                }}
+              >
+                made by
+              </span>
+              <span className="home-signature-cursive">{letter.senderName}</span>
+            </span>
+          )}
         </footer>
       )}
 
