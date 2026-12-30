@@ -1,5 +1,6 @@
 import { abdulLetter } from './abdul';
 import { bisolaLetter } from './bisola';
+import { daddyLetter } from './daddy';
 import { drMangaLetter } from './dr-manga';
 import { pastorTLetter } from './pastor-t';
 import { tobiLetter } from './tobi';
@@ -19,6 +20,9 @@ export const LETTERS: Record<string, LetterData> = {
   'tobi-the-storyteller': tobiLetter,
   'pastor-t': pastorTLetter,
   pt: pastorTLetter,
+  daddy: daddyLetter,
+  dad: daddyLetter,
+  'pastor-ken': daddyLetter,
 };
 
 /**
