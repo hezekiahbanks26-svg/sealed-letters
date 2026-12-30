@@ -25,6 +25,7 @@ Visitors without the preview key only see the sealed envelope and live countdown
 | Dr Manga (`M`) | `#dr-manga` | Dec 31, 2026 · 11:45 PM WAT | `for-manga` |
 | Abdul (`A`) | `#abdul` | Dec 31, 2026 · 11:45 PM WAT | `for-abdul` |
 | Tobi (`T`) | `#tobi` | Dec 31, 2026 · 11:45 PM WAT | `for-tobi` |
+| Pastor T (`T`) | `#pastor-t` | Dec 31, 2026 · 11:45 PM WAT | `for-pastor-t` |
 
 ## Local Development
 
