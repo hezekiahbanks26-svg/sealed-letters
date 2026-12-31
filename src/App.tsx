@@ -5,6 +5,7 @@ import { ChapterProgress } from './components/ChapterProgress';
 import { CountdownLock } from './components/CountdownLock';
 import { EnvelopeOpener } from './components/EnvelopeOpener';
 import { LampTutorial } from './components/LampTutorial';
+import { NewYearBanner } from './components/NewYearBanner';
 import { ReadingLamp } from './components/ReadingLamp';
 import { ChapterOpening } from './components/chapters/ChapterOpening';
 import { ChapterFacade } from './components/chapters/ChapterFacade';
@@ -199,6 +200,9 @@ export function App() {
       )}
 
       <main className={`stage${unlocked && view === 'chapter' ? ' stage-top-spacer' : ''}`}>
+        {(!unlocked || view === 'envelope') && (
+          <NewYearBanner yearNext={letter.yearNext} />
+        )}
         <AnimatePresence mode="wait">
           {!unlocked ? (
             <CountdownLock key="lock" letter={letter} countdown={countdown} />
