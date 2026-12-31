@@ -1,5 +1,6 @@
 import { abdulLetter } from './abdul';
 import { bisolaLetter } from './bisola';
+import { boluLetter } from './bolu';
 import { daddyLetter } from './daddy';
 import { drMangaLetter } from './dr-manga';
 import { mummyLetter } from './mummy';
@@ -27,6 +28,8 @@ export const LETTERS: Record<string, LetterData> = {
   mummy: mummyLetter,
   mum: mummyLetter,
   mom: mummyLetter,
+  bolu: boluLetter,
+  boluwatife: boluLetter,
 };
 
 /**
