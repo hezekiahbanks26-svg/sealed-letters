@@ -34,7 +34,7 @@ export const daddyLetter: LetterData = {
     headingAccent: 'ending the year.',
     paragraphs: [
       'There are so many things I want to say to you — and maybe I’ll say some more as we step into the new year. For tonight, I just want you to know plainly: I respect you.',
-      'Like we always joke about, if there is nothing else you’ve taught me, you’ve taught me faith — how to hold onto faith. Because I’ve watched you stay strong in the craziest of situations (honestly, situations I would boldly call stupid situations to this day).',
+      'Like we always joke about, if there is nothing else you’ve taught me, you’ve taught me faith — how to hold onto faith. Because I’ve watched you stay strong in the craziest of situations (honestly, situations I would boldly call crazy situations to this day).',
     ],
   },
 
@@ -175,7 +175,7 @@ export const daddyLetter: LetterData = {
     '',
     'Congratulations to all of us for making it to the end of the year. There are a lot of things I want to say to you, and maybe I’ll say more as we enter the new year — for now, I just want you to know that I respect you.',
     '',
-    "Like we always say playfully, if there's nothing else you've taught me, you've taught me faith — because I've seen you stay strong in the craziest of situations (even ones I would boldly call stupid situations to this day).",
+    "Like we always say playfully, if there's nothing else you've taught me, you've taught me faith — because I've seen you stay strong in the craziest of situations (even ones I would boldly call crazy situations to this day).",
     '',
     "Thank you for reminding me that we're all human beings. If someone as smart and intuitive as you can still make mistakes, then there's real hope for me — even though I still feel like I think things through more than you sha. Honestly, that's the best part about having a father like you: you're enough of a challenge and far enough ahead that I can do my best to surpass you.",
     '',
